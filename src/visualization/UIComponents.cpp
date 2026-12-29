@@ -109,7 +109,7 @@ sf::Color UIButton::resolveFillColor() const noexcept {
         case ButtonStyle::Success:
             return hovered_ ? UITheme::kSecondaryFlame : UITheme::kSecondaryCopper;
         case ButtonStyle::Warning:
-            return hovered_ ? UITheme::kSecondaryCopper : sf::Color(253, 243, 236);
+            return hovered_ ? UITheme::kSecondaryFlame : UITheme::kHeaderBg;
         case ButtonStyle::Accent:
             return hovered_ ? UITheme::kButtonHover : UITheme::kButtonBg;
         case ButtonStyle::Secondary:

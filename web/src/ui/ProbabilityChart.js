@@ -1,17 +1,17 @@
 import { ProbabilityCalculator } from '../analysis/ProbabilityCalculator.js';
 
 const COLORS = {
-  gridLine: '#ECEEF0',
-  axisLine: '#CBD5E1',
-  targetBar: '#DA6119',
-  targetBarHover: '#C25112',
-  nonTargetBar: '#94A3B8',
-  nonTargetBarHover: '#AA5B28',
-  measuredOutline: '#111827',
-  hoverOutline: '#111827',
-  textPrimary: '#111827',
-  textSecondary: '#4B5563',
-  textTarget: '#B94E14',
+  gridLine: '#ECE8E1',
+  axisLine: '#CFC7BC',
+  targetBar: '#032430',
+  targetBarHover: '#0E526B',
+  nonTargetBar: '#94ABB5',
+  nonTargetBarHover: '#587886',
+  measuredOutline: '#0E526B',
+  hoverOutline: '#032430',
+  textPrimary: '#032430',
+  textSecondary: '#3A5560',
+  textTarget: '#032430',
 };
 
 const MAX_DIRECT_BARS = 64;
