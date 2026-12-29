@@ -1,32 +1,33 @@
 :root {
-  /* Primary Background & Tonal Forest Surfaces (#072B1C) */
-  --bg-primary: #072B1C;
-  --bg-header: #052115;
-  --bg-panel: #0B3524;
-  --bg-panel-header: #0E3E2A;
-  --bg-input: #062417;
-  --bg-button: #0F422E;
-  --bg-button-hover: #16523A;
-  --bg-button-disabled: #0A2F20;
+  /* Primary White & Minimalist Light Surfaces (#FFFFFF) */
+  --bg-primary: #FFFFFF;
+  --bg-header: #FAFAFA;
+  --bg-panel: #FFFFFF;
+  --bg-panel-header: #F6F7F8;
+  --bg-input: #FFFFFF;
+  --bg-button: #F3F4F6;
+  --bg-button-hover: #E5E7EB;
+  --bg-button-disabled: #F9FAFB;
 
   /* Subtle Hairlines */
-  --border-panel: #194D38;
-  --border-grid: #123F2D;
+  --border-panel: #E5E7EB;
+  --border-grid: #ECEEF0;
 
   /* Secondary Accents (#AA5B28, #DA6119) */
   --accent-copper: #AA5B28;
   --accent-flame: #DA6119;
-  --accent-flame-hover: #EA7935;
-  --accent-soft: #F28444;
-  --accent-measured: #F4C095;
-  --accent-sage-bar: #2A6B51;
-  --accent-error: #E05246;
+  --accent-flame-hover: #C25112;
+  --accent-soft: #B94E14;
+  --accent-measured: #111827;
+  --accent-sage-bar: #94A3B8;
+  --accent-error: #DC2626;
 
-  /* Uniform Typography */
+  /* Uniform Typography (high contrast on white) */
   --font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --text-primary: #F4F1EA;
-  --text-secondary: #A9BEB5;
-  --text-muted: #6F8C7F;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+  --text-on-accent: #FFFFFF;
 
   --radius: 6px;
 }
@@ -107,7 +108,8 @@ dd {
 
 .status-pill.is-running {
   background-color: var(--accent-flame);
-  border-color: var(--accent-soft);
+  border-color: var(--accent-flame);
+  color: var(--text-on-accent);
 }
 
 /* Main Dashboard */
@@ -287,32 +289,34 @@ dd {
 .btn-primary {
   background-color: var(--accent-flame);
   border-color: var(--accent-flame);
-  color: var(--text-primary);
+  color: var(--text-on-accent);
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-flame-hover);
-  border-color: var(--accent-soft);
+  border-color: var(--accent-flame-hover);
 }
 
 .btn-copper {
   background-color: var(--accent-copper);
   border-color: var(--accent-copper);
-  color: var(--text-primary);
+  color: var(--text-on-accent);
 }
 
 .btn-copper:hover:not(:disabled) {
   background-color: var(--accent-flame);
-  border-color: var(--accent-soft);
+  border-color: var(--accent-flame);
 }
 
 .btn-muted-copper {
-  background-color: #563018;
+  background-color: #FDF3EC;
   border-color: var(--accent-copper);
+  color: var(--accent-copper);
 }
 
 .btn-muted-copper:hover:not(:disabled) {
   background-color: var(--accent-copper);
+  color: var(--text-on-accent);
 }
 
 .btn-sm {

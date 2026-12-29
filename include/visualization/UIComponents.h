@@ -13,45 +13,46 @@
 namespace gsv {
 
 /**
- * @brief Centralized minimalist dark forest (#072B1C) & copper (#AA5B28 / #DA6119) UI theme.
+ * @brief Centralized minimalist white (#FFFFFF) & copper (#AA5B28 / #DA6119) UI theme.
  */
 struct UITheme {
-    // Primary surfaces derived from #072B1C
-    static inline const sf::Color kBackground{7, 43, 28};       // #072B1C
-    static inline const sf::Color kHeaderBg{5, 33, 21};         // #052115
-    static inline const sf::Color kPanelBg{11, 53, 36};         // #0B3524
-    static inline const sf::Color kPanelHeaderBg{14, 62, 42};   // #0E3E2A
-    static inline const sf::Color kPanelBorder{25, 77, 56};     // #194D38
-    static inline const sf::Color kGridLine{18, 63, 45};        // #123F2D
+    // Primary white & light minimalist surfaces
+    static inline const sf::Color kBackground{255, 255, 255};     // #FFFFFF
+    static inline const sf::Color kHeaderBg{250, 250, 250};       // #FAFAFA
+    static inline const sf::Color kPanelBg{255, 255, 255};        // #FFFFFF
+    static inline const sf::Color kPanelHeaderBg{246, 247, 248};  // #F6F7F8
+    static inline const sf::Color kPanelBorder{229, 231, 235};    // #E5E7EB
+    static inline const sf::Color kGridLine{236, 238, 240};       // #ECEEF0
 
     // Secondary accents strictly anchored on #AA5B28 and #DA6119
     static inline const sf::Color kSecondaryCopper{170, 91, 40};  // #AA5B28
     static inline const sf::Color kSecondaryFlame{218, 97, 25};   // #DA6119
-    static inline const sf::Color kCopperSoft{242, 132, 68};      // #F28444
-    static inline const sf::Color kMeasuredGold{244, 192, 149};   // #F4C095
+    static inline const sf::Color kCopperSoft{185, 78, 20};       // #B94E14 (readable on white)
+    static inline const sf::Color kMeasuredGold{17, 24, 39};      // #111827 (crisp outline on white)
 
-    // Semantic aliases mapped cleanly to the forest & copper palette
+    // Semantic aliases mapped cleanly to the white & copper palette
     static inline const sf::Color kAccentCyan{218, 97, 25};        // #DA6119
-    static inline const sf::Color kAccentCyanHover{234, 121, 53};  // #EA7935
-    static inline const sf::Color kAccentBlue{42, 107, 81};        // #2A6B51 (non-target bars)
+    static inline const sf::Color kAccentCyanHover{194, 81, 18};   // #C25112
+    static inline const sf::Color kAccentBlue{148, 163, 184};      // #94A3B8 (non-target bars)
     static inline const sf::Color kTargetGreen{218, 97, 25};       // #DA6119 (target bars)
-    static inline const sf::Color kTargetGreenBright{242, 132, 68};// #F28444 (target highlights)
+    static inline const sf::Color kTargetGreenBright{185, 78, 20}; // #B94E14 (target highlights)
     static inline const sf::Color kWarningAmber{170, 91, 40};      // #AA5B28 (secondary highlight)
-    static inline const sf::Color kDangerRed{224, 82, 70};         // #E05246 (validation error)
+    static inline const sf::Color kDangerRed{220, 38, 38};         // #DC2626 (validation error)
 
-    // Minimalist button & input surfaces
-    static inline const sf::Color kButtonBg{15, 66, 46};           // #0F422E
-    static inline const sf::Color kButtonHover{22, 82, 58};        // #16523A
-    static inline const sf::Color kButtonPressed{9, 46, 31};       // #092E1F
-    static inline const sf::Color kButtonDisabled{10, 47, 32};     // #0A2F20
+    // Minimalist light button & input surfaces
+    static inline const sf::Color kButtonBg{243, 244, 246};        // #F3F4F6
+    static inline const sf::Color kButtonHover{229, 231, 235};     // #E5E7EB
+    static inline const sf::Color kButtonPressed{209, 213, 219};   // #D1D5DB
+    static inline const sf::Color kButtonDisabled{249, 250, 251};  // #F9FAFB
 
-    static inline const sf::Color kInputBg{6, 36, 23};             // #062417
+    static inline const sf::Color kInputBg{255, 255, 255};         // #FFFFFF
     static inline const sf::Color kInputFocusBorder{218, 97, 25};  // #DA6119
 
-    // Warm ivory & muted sage typography
-    static inline const sf::Color kTextPrimary{244, 241, 234};     // #F4F1EA
-    static inline const sf::Color kTextSecondary{169, 190, 181};   // #A9BEB5
-    static inline const sf::Color kTextMuted{111, 140, 127};       // #6F8C7F
+    // High-contrast ink & neutral slate typography
+    static inline const sf::Color kTextPrimary{17, 24, 39};        // #111827
+    static inline const sf::Color kTextSecondary{75, 85, 99};      // #4B5563
+    static inline const sf::Color kTextMuted{107, 114, 128};       // #6B7280
+    static inline const sf::Color kTextOnAccent{255, 255, 255};    // #FFFFFF
 
     static constexpr float kOuterMargin = 18.0F;
     static constexpr float kPanelGap = 14.0F;

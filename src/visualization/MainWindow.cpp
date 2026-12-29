@@ -148,8 +148,8 @@ void MainWindow::drawChromeAndComparison(
         statusLabel,
         {pillPos.x + pillW * 0.5F, pillPos.y + pillH * 0.5F},
         11U,
-        UITheme::kTextPrimary,
-        true
+        autoRunning ? UITheme::kTextOnAccent : UITheme::kTextPrimary,
+        false
     );
 
     // 2. Bottom Algorithm Comparison Panel (Section 11)

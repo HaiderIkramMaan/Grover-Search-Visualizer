@@ -109,7 +109,7 @@ sf::Color UIButton::resolveFillColor() const noexcept {
         case ButtonStyle::Success:
             return hovered_ ? UITheme::kSecondaryFlame : UITheme::kSecondaryCopper;
         case ButtonStyle::Warning:
-            return hovered_ ? UITheme::kSecondaryCopper : sf::Color(86, 48, 24);
+            return hovered_ ? UITheme::kSecondaryCopper : sf::Color(253, 243, 236);
         case ButtonStyle::Accent:
             return hovered_ ? UITheme::kButtonHover : UITheme::kButtonBg;
         case ButtonStyle::Secondary:
@@ -154,7 +154,13 @@ void UIButton::draw(sf::RenderTarget& target, const sf::Font* font) const {
         bounds_.position.x + bounds_.size.x * 0.5F,
         bounds_.position.y + bounds_.size.y * 0.5F
     };
-    const sf::Color textColor = enabled_ ? UITheme::kTextPrimary : UITheme::kTextMuted;
+    const bool filledAccent =
+        enabled_ &&
+        (active_ || style_ == ButtonStyle::Primary || style_ == ButtonStyle::Success ||
+         (style_ == ButtonStyle::Warning && hovered_));
+    const sf::Color textColor =
+        !enabled_ ? UITheme::kTextMuted
+                  : (filledAccent ? UITheme::kTextOnAccent : UITheme::kTextPrimary);
     UIComponents::drawCenteredText(target, font, label_, center, fontSize_, textColor, false);
 }
 
