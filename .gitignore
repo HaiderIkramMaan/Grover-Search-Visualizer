@@ -1,0 +1,49 @@
+# CMake & Build Directories
+build/
+build-*/
+cmake-build-*/
+out/
+_deps/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled Object Files & Binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# Generated Experiment Data (keep directory placeholder)
+data/results/*.csv
+!data/results/.gitkeep
+!experiments/.gitkeep
+!assets/fonts/.gitkeep
+!assets/icons/.gitkeep
+
+# IDE & Editor Directories
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# OS Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

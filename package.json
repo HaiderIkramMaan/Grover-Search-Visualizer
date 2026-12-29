@@ -1,0 +1,14 @@
+{
+  "name": "grover-search-visualizer-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimalist JavaScript web visualizer for Grover's Quantum Search Algorithm, ready for Vercel deployment.",
+  "scripts": {
+    "dev": "node web/serve.mjs",
+    "test": "node --test web/tests/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

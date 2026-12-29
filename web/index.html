@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Interactive classical simulation of Grover's Quantum Search Algorithm comparing theoretical O(sqrt(N/M)) oracle query complexity with classical O(N) Linear Search."
+  />
+  <meta name="color-scheme" content="dark" />
+  <title>Grover Search Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>Grover Search Visualizer</h1>
+        <p class="subtitle">
+          Classical Simulation of Grover's Quantum Search Algorithm vs. Linear Search
+        </p>
+      </div>
+      <div class="status-pill" id="status-pill" role="status" aria-live="polite">
+        Interactive Ready
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- 1. Probability Distribution Chart -->
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="panel-header">
+          <h2 id="chart-heading">Probability Distribution</h2>
+          <div class="marked-badge" id="marked-prob-badge">
+            Total Marked P(success): 6.25% (0.0625)
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="chart-toolbar">
+            <div class="legend">
+              <span class="legend-item">
+                <span class="swatch swatch-target" aria-hidden="true"></span>
+                Marked Target
+              </span>
+              <span class="legend-item">
+                <span class="swatch swatch-nontarget" aria-hidden="true"></span>
+                Non-Target
+              </span>
+              <span class="legend-item">
+                <span class="swatch swatch-measured" aria-hidden="true"></span>
+                Last Measured
+              </span>
+            </div>
+            <div class="hover-readout" id="chart-hover-readout">
+              Showing all 16 basis states (hover any bar to inspect)
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas
+              id="probability-canvas"
+              aria-label="Interactive probability distribution bar chart"
+            ></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Middle Split: Controls & Statistics -->
+      <div class="middle-grid">
+        <section class="panel" aria-labelledby="controls-heading">
+          <div class="panel-header">
+            <h2 id="controls-heading">Controls &amp; Configuration</h2>
+          </div>
+          <div class="panel-body controls-body">
+            <div class="button-row button-row-4">
+              <button type="button" class="btn btn-primary" id="btn-next" title="Shortcut: N or Right Arrow">
+                Next Iteration
+              </button>
+              <button type="button" class="btn btn-copper" id="btn-run" title="Shortcut: Space">
+                Run
+              </button>
+              <button type="button" class="btn btn-muted-copper" id="btn-pause" disabled title="Shortcut: Space">
+                Pause
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-reset" title="Shortcut: R">
+                Reset
+              </button>
+            </div>
+
+            <div class="button-row button-row-2">
+              <button type="button" class="btn btn-secondary" id="btn-measure" title="Shortcut: M">
+                Measure
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-classical" title="Shortcut: C">
+                Run Classical Search
+              </button>
+            </div>
+
+            <form class="config-form" id="config-form" novalidate>
+              <div class="qubit-control">
+                <span class="field-label" id="qubit-readout">Qubits: 4 (N=16)</span>
+                <div class="stepper-group">
+                  <button type="button" class="btn btn-icon" id="btn-dec-qubits" aria-label="Decrease qubits">
+                    -
+                  </button>
+                  <button type="button" class="btn btn-icon" id="btn-inc-qubits" aria-label="Increase qubits">
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="target-control">
+                <label class="field-label" for="input-targets">Targets:</label>
+                <input
+                  type="text"
+                  id="input-targets"
+                  class="text-input"
+                  value="5"
+                  placeholder="e.g. 2, 5, 7"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn btn-primary btn-apply" id="btn-apply">
+                  Apply
+                </button>
+              </div>
+            </form>
+
+            <p class="feedback-line feedback-ok" id="validation-feedback" role="status" aria-live="polite">
+              Initialized 4 qubits (N=16) with target {5}.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="experiments-section">
+              <span class="section-label">Experiments &amp; CSV Export</span>
+              <div class="button-row button-row-4">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-a">
+                  Exp A: Prob/Iter
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-b">
+                  Exp B: Scaling
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-c">
+                  Exp C: Multi-M
+                </button>
+                <button type="button" class="btn btn-copper btn-sm" id="btn-export-csv" disabled>
+                  Export CSV
+                </button>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="exp-progress-fill"></div>
+              </div>
+              <p class="exp-status" id="exp-status" role="status" aria-live="polite">
+                Experiments idle. Run A, B, or C to collect data.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="stats-heading">
+          <div class="panel-header">
+            <h2 id="stats-heading">Simulation Statistics</h2>
+          </div>
+          <div class="panel-body">
+            <dl class="stats-list">
+              <div class="stat-row">
+                <dt>Qubits (n) / Search Space (N = 2^n)</dt>
+                <dd id="stat-qubits">4 qubits | N = 16</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Marked Targets (M)</dt>
+                <dd class="accent-flame" id="stat-targets">1</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Current Iteration (r) / Approx. Optimal</dt>
+                <dd class="accent-soft" id="stat-iteration">0 / 3</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Theoretical Success Probability P(r)</dt>
+                <dd class="accent-soft" id="stat-theo-prob">6.25% (0.06250)</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Simulated Marked-State Probability</dt>
+                <dd class="accent-flame" id="stat-sim-prob">6.25% (0.06250)</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Grover Oracle Queries</dt>
+                <dd class="accent-soft" id="stat-grover-queries">0</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Classical Linear Search Queries</dt>
+                <dd class="accent-copper" id="stat-classical-queries">Worst: 16 | Avg: 8.5</dd>
+              </div>
+              <div class="divider"></div>
+              <div class="stat-row">
+                <dt>Last Measurement</dt>
+                <dd class="muted" id="stat-measurement">Click 'Measure' to sample register</dd>
+              </div>
+              <div class="stat-row">
+                <dt>Last Classical Scan</dt>
+                <dd class="muted" id="stat-classical-scan">Click 'Run Classical Search'</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. Bottom Algorithm Comparison Band -->
+      <section class="panel" aria-labelledby="comparison-heading">
+        <div class="panel-header">
+          <h2 id="comparison-heading">
+            Algorithm Comparison — Quantum Query Complexity vs. Classical Simulation
+          </h2>
+        </div>
+        <div class="panel-body comparison-grid">
+          <div class="comparison-col">
+            <h3 class="col-title accent-soft" id="cmp-classical-title">
+              Classical Linear Search [O(N)]
+            </h3>
+            <p class="col-primary" id="cmp-classical-worst">Worst-case queries: N = 16</p>
+            <p class="col-secondary" id="cmp-classical-avg">
+              Average-case queries: ~8.5 (N/2 for M=1)
+            </p>
+          </div>
+          <div class="comparison-col">
+            <h3 class="col-title accent-flame" id="cmp-grover-title">
+              Grover Search [O(sqrt(N))]
+            </h3>
+            <p class="col-primary" id="cmp-grover-queries">
+              Optimal oracle queries: 3 | Current simulation: 0
+            </p>
+            <p class="col-secondary accent-soft" id="cmp-grover-ratio">
+              Query reduction: N/A at r = 0 (or M = 0 / M = N)
+            </p>
+          </div>
+          <div class="comparison-col">
+            <h3 class="col-title accent-copper">Classical Simulator Work [O(r * N)]</h3>
+            <p class="col-primary" id="cmp-sim-work">
+              Amplitude updates performed: 0 (0 x 16)
+            </p>
+            <p class="col-secondary">
+              Simulated on classical CPU (O(N)/step); shows query theory, not real-time speedup.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Expandable Live Experiment Results Table -->
+      <section class="panel exp-results-panel" id="exp-results-panel" hidden aria-labelledby="exp-table-heading">
+        <div class="panel-header">
+          <h2 id="exp-table-heading">Experiment Results Preview</h2>
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-close-exp-table">
+            Hide Table
+          </button>
+        </div>
+        <div class="panel-body table-scroll">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>N</th>
+                <th>M</th>
+                <th>Iter (r)</th>
+                <th>Theoretical P</th>
+                <th>Simulated P</th>
+                <th>Empirical Rate</th>
+                <th>Grover Queries</th>
+                <th>Classical Worst</th>
+                <th>Simulator Work</th>
+              </tr>
+            </thead>
+            <tbody id="exp-results-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/ui/App.js"></script>
+</body>
+</html>
